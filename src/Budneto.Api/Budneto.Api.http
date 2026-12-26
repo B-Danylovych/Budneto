@@ -1,0 +1,11 @@
+@Budneto.Api_HostAddress = http://localhost:5089
+
+GET {{Budneto.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Budneto.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Budneto.Api/Budneto.Api.csproj" />
+  </Folder>
+</Solution>
