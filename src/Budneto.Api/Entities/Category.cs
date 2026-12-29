@@ -1,9 +1,11 @@
-﻿namespace Budneto.Api.Entities;
+﻿using Budneto.Api.Entities.Enums;
+
+namespace Budneto.Api.Entities;
 
 public class Category
 {
     public int Id { get; set; }
-    public required CategoryType Type { get; set; }
+    public required FlowType Type { get; set; }
     public required string Name { get; set; }
-    public ICollection<BudgetItem> Items { get; set; } = new List<BudgetItem>();
+    public ICollection<BudgetItem> BudgetItems { get; set; } = new List<BudgetItem>();
 }

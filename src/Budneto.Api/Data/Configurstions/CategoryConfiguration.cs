@@ -1,4 +1,5 @@
 ﻿using Budneto.Api.Entities;
+using Budneto.Api.Entities.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -25,8 +26,8 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
         builder.Property(c => c.Type)
             .HasColumnName("type")
             .HasConversion<string>
-                (v => v == CategoryType.Income ? "income" : "expense",
-                 v => v == "income" ? CategoryType.Income : CategoryType.Expense)
+                (v => v == FlowType.Income ? "income" : "expense",
+                 v => v == "income" ? FlowType.Income : FlowType.Expense)
             .IsRequired();
 
         builder.Property(c => c.Name)

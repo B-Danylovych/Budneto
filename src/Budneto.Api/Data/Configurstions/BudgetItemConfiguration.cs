@@ -27,14 +27,14 @@ public class BudgetItemConfiguration : IEntityTypeConfiguration<BudgetItem>
             .HasColumnName("budget_id");
 
         builder.HasOne(i => i.Category)
-            .WithMany(c => c.Items)
+            .WithMany(c => c.BudgetItems)
             .HasForeignKey(i => i.CategoryId)
             .HasConstraintName("fk_budget_items_category_id")
             .IsRequired();
         builder.Property(i => i.CategoryId)
             .HasColumnName("category_id");
 
-        builder.Property(i => i.Amount)
+        builder.Property(i => i.PlannedAmount)
             .HasColumnName("amount")
             .HasPrecision(19, 4)
             .HasDefaultValue(0m)
