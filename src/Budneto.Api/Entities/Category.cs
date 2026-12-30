@@ -8,4 +8,6 @@ public class Category
     public required FlowType Type { get; set; }
     public required string Name { get; set; }
     public ICollection<BudgetItem> BudgetItems { get; set; } = new List<BudgetItem>();
+    public ICollection<CategoryTransactionItem> CategoryTransactionItems { get; set; }
+        = new List<CategoryTransactionItem>();
 }

@@ -9,7 +9,7 @@ public class Transaction
     public FlowType Type { get; set; }
     public string? Description { get; set; }
     public string? Notes { get; set; }
-    public DateOnly OccurredAt { get; set; }
+    public DateTime OccurredAt { get; set; }
     public Account? SourceAccount { get; set; }
     public ICollection<CategoryTransactionItem> CategoryTransactionItems { get; set; }
         = new List<CategoryTransactionItem>();
