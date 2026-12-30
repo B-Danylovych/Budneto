@@ -5,7 +5,7 @@ namespace Budneto.Api.Entities;
 public class Category
 {
     public int Id { get; set; }
-    public required FlowType Type { get; set; }
+    public required FlowType FlowType { get; set; }
     public required string Name { get; set; }
     public ICollection<BudgetItem> BudgetItems { get; set; } = new List<BudgetItem>();
     public ICollection<CategoryTransactionItem> CategoryTransactionItems { get; set; }
