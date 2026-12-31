@@ -8,16 +8,14 @@ public class CategoryTransactionItemConfiguration : IEntityTypeConfiguration<Cat
 {
     public void Configure(EntityTypeBuilder<CategoryTransactionItem> builder)
     {
-        builder.ToTable("category_transaction_items", t =>
-        {
-
-        });
+        builder.ToTable("category_transaction_items");
 
         builder.HasKey(cti => cti.Id);
         builder.Property(cti => cti.Id)
             .HasColumnName("id")
             .UseIdentityAlwaysColumn();
 
+        builder.HasIndex(cti => cti.TransactionId, "category_transaction_items_transaction_id_idx");
         builder.HasOne(cti => cti.Transaction)
             .WithMany(t => t.CategoryTransactionItems)
             .HasForeignKey(cti => cti.TransactionId)
@@ -27,6 +25,7 @@ public class CategoryTransactionItemConfiguration : IEntityTypeConfiguration<Cat
         builder.Property(cti => cti.TransactionId)
             .HasColumnName("transaction_id");
 
+        builder.HasIndex(cti => cti.CategoryId, "category_transaction_items_category_id_idx");
         builder.HasOne(cti => cti.Category)
             .WithMany(c => c.CategoryTransactionItems)
             .HasForeignKey(cti => cti.CategoryId)
@@ -36,6 +35,7 @@ public class CategoryTransactionItemConfiguration : IEntityTypeConfiguration<Cat
         builder.Property(cti => cti.CategoryId)
             .HasColumnName("category_id");
 
+        builder.HasIndex(cti => cti.BudgetId, "category_transaction_items_budget_id_idx");
         builder.HasOne(cti => cti.Budget)
             .WithMany(b => b.CategoryTransactionItems)
             .HasForeignKey(cti => cti.BudgetId)

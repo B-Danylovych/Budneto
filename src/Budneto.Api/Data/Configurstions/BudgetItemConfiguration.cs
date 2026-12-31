@@ -10,36 +10,36 @@ public class BudgetItemConfiguration : IEntityTypeConfiguration<BudgetItem>
     {
         builder.ToTable("budget_items", t =>
         {
-            t.HasCheckConstraint("budget_items_amount_check", "planned_amount >= (0)::numeric");
+            t.HasCheckConstraint("budget_items_planned_amount_check", "planned_amount >= (0)::numeric");
         });
 
-        builder.HasIndex(i => new {i.BudgetId, i.CategoryId}, "budget_items_budget_id_category_id_idx")
-            .IsUnique();
-
-        builder.HasKey(i => i.Id);
-        builder.Property(i => i.Id)
+        builder.HasKey(bi => bi.Id);
+        builder.Property(bi => bi.Id)
             .HasColumnName("id")
             .UseIdentityAlwaysColumn();
 
-        builder.HasOne(i => i.Budget)
-            .WithMany(b => b.Items)
-            .HasForeignKey(i => i.BudgetId)
+        builder.HasIndex(bi => new {bi.BudgetId, bi.CategoryId}, "budget_items_budget_id_category_id_idx")
+            .IsUnique();
+
+        builder.HasOne(bi => bi.Budget)
+            .WithMany(b => b.BudgetItems)
+            .HasForeignKey(bi => bi.BudgetId)
             .HasConstraintName("budget_items_budget_id_fkey")
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
-        builder.Property(i => i.BudgetId)
+        builder.Property(bi => bi.BudgetId)
             .HasColumnName("budget_id");
 
-        builder.HasOne(i => i.Category)
+        builder.HasOne(bi => bi.Category)
             .WithMany(c => c.BudgetItems)
-            .HasForeignKey(i => i.CategoryId)
+            .HasForeignKey(bi => bi.CategoryId)
             .HasConstraintName("budget_items_category_id_fkey")
             .IsRequired()
-            .OnDelete(DeleteBehavior.Restrict);
-        builder.Property(i => i.CategoryId)
+            .OnDelete(DeleteBehavior.Cascade);
+        builder.Property(bi => bi.CategoryId)
             .HasColumnName("category_id");
 
-        builder.Property(i => i.PlannedAmount)
+        builder.Property(bi => bi.PlannedAmount)
             .HasColumnName("planned_amount")
             .HasPrecision(19, 4)
             .HasDefaultValue(0m)

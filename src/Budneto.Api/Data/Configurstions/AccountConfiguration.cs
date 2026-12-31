@@ -22,5 +22,10 @@ public class AccountConfiguration : IEntityTypeConfiguration<Account>
             .HasColumnName("name")
             .HasMaxLength(50)
             .IsRequired();
+
+        builder.Property(a => a.IsArchived)
+            .HasColumnName("is_archived")
+            .HasDefaultValue(false)
+            .IsRequired();
     }
 }

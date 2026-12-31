@@ -15,6 +15,7 @@ public class AccountTransferItemConfiguration : IEntityTypeConfiguration<Account
             .HasColumnName("id")
             .UseIdentityAlwaysColumn();
 
+        builder.HasIndex(ati => ati.TransactionId, "account_transfer_items_transaction_id_idx");
         builder.HasOne(ati => ati.Transaction)
             .WithMany(tr => tr.AccountTransferItems)
             .HasForeignKey(ati => ati.TransactionId)
@@ -24,12 +25,13 @@ public class AccountTransferItemConfiguration : IEntityTypeConfiguration<Account
         builder.Property(ati => ati.TransactionId)
             .HasColumnName("transaction_id");
 
+        builder.HasIndex(cti => cti.AccountId, "account_transfer_items_account_id_idx");
         builder.HasOne(ati => ati.Account)
             .WithMany(a => a.AccountTransferItems)
             .HasForeignKey(ati => ati.AccountId)
             .HasConstraintName("account_transfer_items_account_id_fkey")
             .IsRequired()
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
         builder.Property(cti => cti.AccountId)
             .HasColumnName("account_id");
 
@@ -39,9 +41,3 @@ public class AccountTransferItemConfiguration : IEntityTypeConfiguration<Account
             .IsRequired();
     }
 }
-//public int Id { get; set; }
-//    public int TransactionId { get; set; }
-//    public int AccountId { get; set; }
-//    public decimal Amount { get; set; }
-//    public Account? Account { get; set; }
-//    public Transaction? Transaction { get; set; }
